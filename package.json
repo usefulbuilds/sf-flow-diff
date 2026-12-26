@@ -1,0 +1,124 @@
+{
+  "name": "sf-flow-diff",
+  "displayName": "Flow Diff for Salesforce",
+  "description": "See what changed in a Salesforce Flow as a diagram instead of XML. Compare your working copy with any git commit or branch.",
+  "version": "0.1.0",
+  "publisher": "usefulbuilds",
+  "author": {
+    "name": "Useful Builds"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#03040F",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usefulbuilds/sf-flow-diff.git"
+  },
+  "homepage": "https://github.com/usefulbuilds/sf-flow-diff#readme",
+  "bugs": {
+    "url": "https://github.com/usefulbuilds/sf-flow-diff/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "salesforce",
+    "flow",
+    "flow builder",
+    "diff",
+    "compare",
+    "git",
+    "sfdx",
+    "metadata",
+    "code review"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "flowDiff.compareWithHead",
+        "title": "Compare Flow with Last Commit (HEAD)",
+        "category": "Flow Diff",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "flowDiff.compareWithRef",
+        "title": "Compare Flow with Branch or Commit\u2026",
+        "category": "Flow Diff"
+      },
+      {
+        "command": "flowDiff.compareWithFile",
+        "title": "Compare Flow with Another File\u2026",
+        "category": "Flow Diff"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "flowDiff.compareWithHead",
+          "when": "resourceFilename =~ /\\.flow(-meta\\.xml)?$/",
+          "group": "3_compare@80"
+        },
+        {
+          "command": "flowDiff.compareWithRef",
+          "when": "resourceFilename =~ /\\.flow(-meta\\.xml)?$/",
+          "group": "3_compare@81"
+        },
+        {
+          "command": "flowDiff.compareWithFile",
+          "when": "resourceFilename =~ /\\.flow(-meta\\.xml)?$/",
+          "group": "3_compare@82"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "flowDiff.compareWithHead",
+          "when": "resourceFilename =~ /\\.flow(-meta\\.xml)?$/",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "flowDiff.compareWithHead",
+          "when": "resourceFilename =~ /\\.flow(-meta\\.xml)?$/",
+          "group": "3_compare@80"
+        },
+        {
+          "command": "flowDiff.compareWithRef",
+          "when": "resourceFilename =~ /\\.flow(-meta\\.xml)?$/",
+          "group": "3_compare@81"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "preview": "node esbuild.mjs && node scripts/preview.mjs",
+    "package": "node esbuild.mjs --production && vsce package --no-dependencies --skip-license",
+    "vscode:prepublish": "node esbuild.mjs --production",
+    "test:vscode": "node esbuild.mjs && node test/vscode/run.mjs"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "^1.1.4",
+    "fast-xml-parser": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
