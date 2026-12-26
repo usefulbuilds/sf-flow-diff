@@ -76,6 +76,10 @@ Found a flow that draws oddly, or a change that is described unclearly? [Open an
 
 To build the extension from source, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
+## Licence
+
+[MIT](LICENSE)
+
 ---
 
 Built by [Useful Builds](https://github.com/usefulbuilds). Not affiliated with or endorsed by Salesforce.
